@@ -154,9 +154,10 @@
     border-radius:6px;
     box-shadow:0 20px 60px rgba(0,0,0,0.5);
     transform:scale(.96);
-    transition:transform .25s;
+    transition:transform .25s, filter .2s;
   }
   .lightbox.open img{transform:scale(1);}
+  .lightbox img.is-loading{filter:blur(14px) saturate(1.1); transform:scale(1.01);}
   .lightbox .close, .lightbox .nav-btn{
     position:absolute;
     background:rgba(255,255,255,0.08);
@@ -294,6 +295,19 @@ render('grid-philips', groups.philips, groups.nivea.length);
 render('grid-saf', groups.saf, groups.nivea.length + groups.philips.length);
 render('grid-secme', groups.secme, groups.nivea.length + groups.philips.length + groups.saf.length);
 
+// Warm the browser cache with every full-size image in the background,
+// so opening the lightbox never has to wait on a fresh network fetch.
+window.addEventListener('load', () => {
+  let i = 0;
+  const warmNext = () => {
+    if(i >= allItems.length) return;
+    preloadFull(allItems[i].full);
+    i++;
+    setTimeout(warmNext, 60);
+  };
+  setTimeout(warmNext, 400);
+});
+
 const lightbox = document.getElementById('lightbox');
 const lbImg = document.getElementById('lbImg');
 const lbCounter = document.getElementById('lbCounter');
@@ -305,11 +319,42 @@ function openLightbox(index){
   lightbox.classList.add('open');
   document.body.style.overflow = 'hidden';
 }
+
+const fullImageCache = {};
+function preloadFull(src){
+  if(fullImageCache[src]) return fullImageCache[src];
+  const img = new Image();
+  img.src = src;
+  fullImageCache[src] = img;
+  return img;
+}
+
+let loadToken = 0;
 function updateLightbox(){
   const item = allItems[currentIndex];
-  lbImg.src = item.full;
+  const token = ++loadToken;
+
+  // Instant feedback: show the already-loaded thumbnail, blurred, while the full image loads.
+  lbImg.src = item.thumb;
   lbImg.alt = item.alt;
+  lbImg.classList.add('is-loading');
   lbCounter.textContent = `${currentIndex + 1} / ${allItems.length}`;
+
+  const cached = preloadFull(item.full);
+  const swapIn = () => {
+    if(token !== loadToken) return; // user already navigated elsewhere
+    lbImg.src = item.full;
+    lbImg.classList.remove('is-loading');
+  };
+  if(cached.complete && cached.naturalWidth > 0){
+    swapIn();
+  } else {
+    cached.addEventListener('load', swapIn, {once:true});
+  }
+
+  // Warm the cache for the neighbours so prev/next feels instant too.
+  preloadFull(allItems[(currentIndex + 1) % allItems.length].full);
+  preloadFull(allItems[(currentIndex - 1 + allItems.length) % allItems.length].full);
 }
 function closeLightbox(){
   lightbox.classList.remove('open');
