@@ -4,6 +4,12 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>gülşah önal — art director portfolyo</title>
+<meta name="description" content="gülşah önal — art director portfolyo. NIVEA, Philips/Avent ve farklı markalar için kampanya, ürün ve ambalaj tasarımlarından seçkiler.">
+<meta property="og:title" content="gülşah önal — art director portfolyo">
+<meta property="og:description" content="NIVEA, Philips/Avent ve farklı markalar için kampanya, ürün ve ambalaj tasarımlarından seçkiler.">
+<meta property="og:image" content="assets/full/nivea_01.jpg">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%23141414'/%3E%3Ctext x='50' y='68' font-size='58' font-family='Poppins,sans-serif' font-weight='700' fill='%23fdfdfc' text-anchor='middle'%3Eg%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Inter:wght@400;500&display=swap" rel="stylesheet">
 <style>
@@ -33,16 +39,37 @@
     padding:18px 5vw;
     background:rgba(253,253,252,0.85);
     backdrop-filter:blur(10px);
-    border-bottom:1px solid var(--line);
+    border-bottom:1px solid transparent;
+    transition:border-color .3s, box-shadow .3s;
+  }
+  header.scrolled{
+    border-bottom-color:var(--line);
+    box-shadow:0 6px 24px -12px rgba(0,0,0,0.12);
   }
   header .name{font-weight:600; font-size:1.05rem; letter-spacing:-0.02em;}
   header .role{font-size:0.78rem; color:var(--muted); margin-top:2px;}
   nav{display:flex; gap:22px;}
   nav a{
+    position:relative;
     color:var(--muted); text-decoration:none; font-size:0.85rem; font-weight:500;
-    transition:color .2s;
+    transition:color .2s; padding-bottom:2px;
+  }
+  nav a::after{
+    content:''; position:absolute; left:0; right:100%; bottom:-1px; height:1px;
+    background:var(--fg); transition:right .25s ease;
   }
   nav a:hover{color:var(--fg);}
+  nav a.active{color:var(--fg);}
+  nav a.active::after{right:0;}
+
+  .menu-btn{
+    display:none; width:34px; height:34px; border:none; background:none; cursor:pointer;
+    flex-direction:column; align-items:center; justify-content:center; gap:5px;
+  }
+  .menu-btn span{width:20px; height:1.5px; background:var(--fg); display:block; transition:transform .25s, opacity .25s;}
+  .menu-btn.open span:nth-child(1){transform:translateY(6.5px) rotate(45deg);}
+  .menu-btn.open span:nth-child(2){opacity:0;}
+  .menu-btn.open span:nth-child(3){transform:translateY(-6.5px) rotate(-45deg);}
 
   .hero{
     min-height:78vh;
@@ -177,26 +204,50 @@
     color:rgba(255,255,255,0.65); font-size:0.8rem; letter-spacing:0.05em;
   }
 
+  /* Scroll reveal */
+  .reveal{opacity:0; transform:translateY(28px); transition:opacity .7s ease, transform .7s cubic-bezier(.2,.8,.2,1);}
+  .reveal.in-view{opacity:1; transform:none;}
+  @media (prefers-reduced-motion: reduce){
+    .reveal{opacity:1; transform:none; transition:none;}
+  }
+
+  /* Thumbnail fade-in */
+  .tile img{opacity:0; transition:opacity .5s ease, transform .5s cubic-bezier(.2,.8,.2,1);}
+  .tile img.loaded{opacity:1;}
+
   @media (max-width:900px){
     .grid{grid-template-columns:repeat(2,1fr);}
     .grid.wide{grid-template-columns:repeat(1,1fr);}
-    nav{display:none;}
+    .menu-btn{display:flex;}
+    nav{
+      position:fixed; top:64px; left:0; right:0; z-index:49;
+      flex-direction:column; gap:0;
+      background:rgba(253,253,252,0.98);
+      backdrop-filter:blur(10px);
+      border-bottom:1px solid var(--line);
+      max-height:0; overflow:hidden;
+      transition:max-height .3s ease;
+    }
+    nav.open{max-height:280px;}
+    nav a{padding:16px 6vw; border-top:1px solid var(--line);}
+    nav a::after{display:none;}
   }
 </style>
 </head>
 <body>
 
-<header>
+<header id="siteHeader">
   <div>
     <div class="name">gülşah önal</div>
     <div class="role">art director</div>
   </div>
-  <nav>
+  <nav id="siteNav">
     <a href="#nivea">NIVEA</a>
     <a href="#philips">Philips / Avent</a>
     <a href="#markalar">Markalar</a>
     <a href="#secme">Seçme Çalışmalar</a>
   </nav>
+  <button class="menu-btn" id="menuBtn" aria-label="Menüyü aç"><span></span><span></span><span></span></button>
 </header>
 
 <section class="hero">
@@ -206,7 +257,7 @@
 </section>
 
 <section class="category" id="nivea">
-  <div class="cat-head">
+  <div class="cat-head reveal">
     <div class="logo-row"><span class="tag" style="color:#00348A;">NIVEA</span></div>
     <p>NIVEA'nın sosyal medya iletişimi için kampanya, ürün ve dönemsel içeriklerin tasarım ve uyarlama süreçlerini yürütüyorum. Bu seçkide yer alan görseller, fotoğraf çekimi kullanılmadan; özgün tasarım ve yapay zekâ destekli üretim süreçleriyle hazırlanmıştır.</p>
   </div>
@@ -214,7 +265,7 @@
 </section>
 
 <section class="category" id="philips">
-  <div class="cat-head">
+  <div class="cat-head reveal">
     <div class="logo-row"><span class="tag" style="color:#0B5ED0;">Philips</span><span class="tag" style="font-weight:500; color:var(--muted);">/</span><span class="tag" style="color:#0B5ED0;">Avent</span></div>
     <p>Philips / Avent Türkiye ve Philips / Avent Africa'nın dijital iletişimi için kampanya, ürün ve dönemsel içeriklerin tasarım ve uyarlama süreçlerini yürütüyorum. Bu seçkide yer alan çalışmalar, mevcut ürün görselleri temel alınarak özgün tasarım ve yapay zekâ destekli üretim süreçleriyle hazırlanmıştır.</p>
   </div>
@@ -222,7 +273,7 @@
 </section>
 
 <section class="category" id="markalar">
-  <div class="cat-head">
+  <div class="cat-head reveal">
     <div class="logo-row"><span class="tag">Farklı Markalar</span></div>
     <p>Farklı markaların sosyal medya iletişimi için kampanya, ürün ve dönemsel içerikler hazırlıyorum. Bu seçkide yer alan çalışmalar, fotoğraf çekimi kullanılmadan; özgün tasarım, görsel manipülasyon ve yapay zekâ destekli üretim süreçleriyle oluşturulmuştur.</p>
   </div>
@@ -230,7 +281,7 @@
 </section>
 
 <section class="category" id="secme">
-  <div class="cat-head">
+  <div class="cat-head reveal">
     <div class="logo-row"><span class="tag">Seçme Çalışmalar</span></div>
     <p>Farklı markalar için hazırladığım ana görsel, ambalaj, broşür ve çeşitli iletişim tasarımlarından seçkiler.</p>
   </div>
@@ -283,8 +334,11 @@ function render(gridId, items, offset){
   const grid = document.getElementById(gridId);
   items.forEach((item, i) => {
     const tile = document.createElement('div');
-    tile.className = 'tile';
+    tile.className = 'tile reveal';
     tile.innerHTML = `<img src="${item.thumb}" alt="${item.alt}" loading="lazy"><div class="zoom-icon">${zoomIconSvg}</div>`;
+    const img = tile.querySelector('img');
+    if(img.complete){ img.classList.add('loaded'); }
+    else{ img.addEventListener('load', () => img.classList.add('loaded'), {once:true}); }
     tile.addEventListener('click', () => openLightbox(offset + i));
     grid.appendChild(tile);
   });
@@ -294,6 +348,47 @@ render('grid-nivea', groups.nivea, 0);
 render('grid-philips', groups.philips, groups.nivea.length);
 render('grid-saf', groups.saf, groups.nivea.length + groups.philips.length);
 render('grid-secme', groups.secme, groups.nivea.length + groups.philips.length + groups.saf.length);
+
+// Fade + rise elements into view as they scroll onto screen.
+const revealObserver = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if(entry.isIntersecting){
+      entry.target.classList.add('in-view');
+      revealObserver.unobserve(entry.target);
+    }
+  });
+}, {threshold:0.12, rootMargin:'0px 0px -40px 0px'});
+document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+
+// Header shadow once the page has scrolled, plus scrollspy nav highlighting.
+const siteHeader = document.getElementById('siteHeader');
+const navLinks = Array.from(document.querySelectorAll('#siteNav a'));
+const sections = navLinks.map(a => document.querySelector(a.getAttribute('href')));
+
+window.addEventListener('scroll', () => {
+  siteHeader.classList.toggle('scrolled', window.scrollY > 8);
+}, {passive:true});
+
+const sectionObserver = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    const link = navLinks[sections.indexOf(entry.target)];
+    if(!link) return;
+    if(entry.isIntersecting) navLinks.forEach(a => a.classList.remove('active')), link.classList.add('active');
+  });
+}, {rootMargin:'-45% 0px -50% 0px'});
+sections.forEach(s => s && sectionObserver.observe(s));
+
+// Mobile menu toggle.
+const menuBtn = document.getElementById('menuBtn');
+const siteNav = document.getElementById('siteNav');
+menuBtn.addEventListener('click', () => {
+  const isOpen = siteNav.classList.toggle('open');
+  menuBtn.classList.toggle('open', isOpen);
+});
+navLinks.forEach(a => a.addEventListener('click', () => {
+  siteNav.classList.remove('open');
+  menuBtn.classList.remove('open');
+}));
 
 // Warm the browser cache with every full-size image in the background,
 // so opening the lightbox never has to wait on a fresh network fetch.
@@ -373,6 +468,16 @@ document.addEventListener('keydown', (e) => {
   if(e.key === 'ArrowRight') nextImage();
   if(e.key === 'ArrowLeft') prevImage();
 });
+
+// Swipe left/right to navigate on touch devices.
+let touchStartX = null;
+lightbox.addEventListener('touchstart', (e) => { touchStartX = e.changedTouches[0].clientX; }, {passive:true});
+lightbox.addEventListener('touchend', (e) => {
+  if(touchStartX === null) return;
+  const dx = e.changedTouches[0].clientX - touchStartX;
+  if(Math.abs(dx) > 50) dx < 0 ? nextImage() : prevImage();
+  touchStartX = null;
+}, {passive:true});
 </script>
 
 </body>
