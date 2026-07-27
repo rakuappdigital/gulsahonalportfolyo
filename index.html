@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>gülşah önal — art director portfolyo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#fdfdfc;
+    --fg:#141414;
+    --muted:#6b6b6b;
+    --line:#e7e5e1;
+    --card:#ffffff;
+    --accent:#141414;
+    --radius:14px;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    font-family:'Inter',sans-serif;
+    background:var(--bg);
+    color:var(--fg);
+    -webkit-font-smoothing:antialiased;
+  }
+  h1,h2,h3,.brand{font-family:'Poppins',sans-serif;}
+
+  header{
+    position:sticky; top:0; z-index:50;
+    display:flex; align-items:center; justify-content:space-between;
+    padding:18px 5vw;
+    background:rgba(253,253,252,0.85);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+  }
+  header .name{font-weight:600; font-size:1.05rem; letter-spacing:-0.02em;}
+  header .role{font-size:0.78rem; color:var(--muted); margin-top:2px;}
+  nav{display:flex; gap:22px;}
+  nav a{
+    color:var(--muted); text-decoration:none; font-size:0.85rem; font-weight:500;
+    transition:color .2s;
+  }
+  nav a:hover{color:var(--fg);}
+
+  .hero{
+    min-height:78vh;
+    display:flex; flex-direction:column; align-items:center; justify-content:center;
+    text-align:center; padding:6vh 6vw;
+  }
+  .hero h1{
+    font-size:clamp(2.6rem, 7vw, 5rem);
+    font-weight:600; margin:0 0 10px; letter-spacing:-0.03em;
+  }
+  .hero p{
+    color:var(--muted); font-size:1.05rem; margin:0; letter-spacing:0.02em;
+  }
+  .hero .scroll-hint{
+    margin-top:56px; font-size:0.75rem; color:var(--muted);
+    display:flex; flex-direction:column; align-items:center; gap:8px;
+    opacity:0.7;
+  }
+  .scroll-hint .arrow{
+    width:1px; height:34px; background:var(--muted);
+    position:relative; overflow:hidden;
+  }
+  .scroll-hint .arrow::after{
+    content:''; position:absolute; top:-100%; left:0; width:100%; height:100%;
+    background:var(--fg);
+    animation:scrollLine 1.6s infinite;
+  }
+  @keyframes scrollLine{
+    0%{top:-100%;} 60%{top:100%;} 100%{top:100%;}
+  }
+
+  section.category{
+    padding:64px 5vw 20px;
+    border-top:1px solid var(--line);
+  }
+  .cat-head{
+    max-width:760px; margin:0 auto 40px; text-align:center;
+  }
+  .cat-head .logo-row{
+    display:flex; align-items:center; justify-content:center; gap:14px;
+    margin-bottom:18px; flex-wrap:wrap;
+  }
+  .cat-head .logo-row span.tag{
+    font-family:'Poppins',sans-serif; font-weight:700; font-size:1.4rem; letter-spacing:-0.01em;
+  }
+  .cat-head p{
+    color:var(--muted); font-size:0.95rem; line-height:1.65; margin:0;
+  }
+
+  .grid{
+    display:grid;
+    grid-template-columns:repeat(5, 1fr);
+    gap:14px;
+    max-width:1400px; margin:0 auto 80px;
+  }
+  .grid.wide{grid-template-columns:repeat(3, 1fr);}
+  .grid.wide .tile{aspect-ratio:auto;}
+
+  .tile{
+    position:relative;
+    border-radius:var(--radius);
+    overflow:hidden;
+    background:var(--card);
+    border:1px solid var(--line);
+    cursor:pointer;
+    aspect-ratio:4/5;
+  }
+  .tile img{
+    width:100%; height:100%; object-fit:cover;
+    display:block;
+    transition:transform .5s cubic-bezier(.2,.8,.2,1);
+  }
+  .tile::after{
+    content:'';
+    position:absolute; inset:0;
+    background:linear-gradient(to top, rgba(0,0,0,0.28), transparent 45%);
+    opacity:0; transition:opacity .3s;
+  }
+  .tile .zoom-icon{
+    position:absolute; top:12px; right:12px;
+    width:34px; height:34px; border-radius:50%;
+    background:rgba(255,255,255,0.9);
+    display:flex; align-items:center; justify-content:center;
+    opacity:0; transform:scale(.8);
+    transition:all .25s;
+  }
+  .tile:hover img{transform:scale(1.06);}
+  .tile:hover::after{opacity:1;}
+  .tile:hover .zoom-icon{opacity:1; transform:scale(1);}
+
+  footer{
+    padding:50px 5vw 70px; text-align:center; color:var(--muted); font-size:0.85rem;
+    border-top:1px solid var(--line);
+  }
+  footer .name{font-family:'Poppins',sans-serif; font-weight:600; color:var(--fg); margin-bottom:6px;}
+
+  /* Lightbox */
+  .lightbox{
+    position:fixed; inset:0; z-index:1000;
+    background:rgba(10,10,10,0.92);
+    display:flex; align-items:center; justify-content:center;
+    opacity:0; pointer-events:none;
+    transition:opacity .25s;
+  }
+  .lightbox.open{opacity:1; pointer-events:auto;}
+  .lightbox img{
+    max-width:88vw; max-height:84vh;
+    object-fit:contain;
+    border-radius:6px;
+    box-shadow:0 20px 60px rgba(0,0,0,0.5);
+    transform:scale(.96);
+    transition:transform .25s;
+  }
+  .lightbox.open img{transform:scale(1);}
+  .lightbox .close, .lightbox .nav-btn{
+    position:absolute;
+    background:rgba(255,255,255,0.08);
+    border:1px solid rgba(255,255,255,0.18);
+    color:#fff;
+    width:44px; height:44px; border-radius:50%;
+    display:flex; align-items:center; justify-content:center;
+    cursor:pointer; font-size:1.2rem;
+    transition:background .2s;
+  }
+  .lightbox .close:hover, .lightbox .nav-btn:hover{background:rgba(255,255,255,0.2);}
+  .lightbox .close{top:24px; right:24px;}
+  .lightbox .nav-btn.prev{left:24px; top:50%; transform:translateY(-50%);}
+  .lightbox .nav-btn.next{right:24px; top:50%; transform:translateY(-50%);}
+  .lightbox .counter{
+    position:absolute; bottom:22px; left:50%; transform:translateX(-50%);
+    color:rgba(255,255,255,0.65); font-size:0.8rem; letter-spacing:0.05em;
+  }
+
+  @media (max-width:900px){
+    .grid{grid-template-columns:repeat(2,1fr);}
+    .grid.wide{grid-template-columns:repeat(1,1fr);}
+    nav{display:none;}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div>
+    <div class="name">gülşah önal</div>
+    <div class="role">art director</div>
+  </div>
+  <nav>
+    <a href="#nivea">NIVEA</a>
+    <a href="#philips">Philips / Avent</a>
+    <a href="#markalar">Markalar</a>
+    <a href="#secme">Seçme Çalışmalar</a>
+  </nav>
+</header>
+
+<section class="hero">
+  <h1>gülşah önal</h1>
+  <p>art director — portfolyo</p>
+  <div class="scroll-hint"><span>keşfet</span><span class="arrow"></span></div>
+</section>
+
+<section class="category" id="nivea">
+  <div class="cat-head">
+    <div class="logo-row"><span class="tag" style="color:#00348A;">NIVEA</span></div>
+    <p>NIVEA'nın sosyal medya iletişimi için kampanya, ürün ve dönemsel içeriklerin tasarım ve uyarlama süreçlerini yürütüyorum. Bu seçkide yer alan görseller, fotoğraf çekimi kullanılmadan; özgün tasarım ve yapay zekâ destekli üretim süreçleriyle hazırlanmıştır.</p>
+  </div>
+  <div class="grid" id="grid-nivea"></div>
+</section>
+
+<section class="category" id="philips">
+  <div class="cat-head">
+    <div class="logo-row"><span class="tag" style="color:#0B5ED0;">Philips</span><span class="tag" style="font-weight:500; color:var(--muted);">/</span><span class="tag" style="color:#0B5ED0;">Avent</span></div>
+    <p>Philips / Avent Türkiye ve Philips / Avent Africa'nın dijital iletişimi için kampanya, ürün ve dönemsel içeriklerin tasarım ve uyarlama süreçlerini yürütüyorum. Bu seçkide yer alan çalışmalar, mevcut ürün görselleri temel alınarak özgün tasarım ve yapay zekâ destekli üretim süreçleriyle hazırlanmıştır.</p>
+  </div>
+  <div class="grid" id="grid-philips"></div>
+</section>
+
+<section class="category" id="markalar">
+  <div class="cat-head">
+    <div class="logo-row"><span class="tag">Farklı Markalar</span></div>
+    <p>Farklı markaların sosyal medya iletişimi için kampanya, ürün ve dönemsel içerikler hazırlıyorum. Bu seçkide yer alan çalışmalar, fotoğraf çekimi kullanılmadan; özgün tasarım, görsel manipülasyon ve yapay zekâ destekli üretim süreçleriyle oluşturulmuştur.</p>
+  </div>
+  <div class="grid" id="grid-saf"></div>
+</section>
+
+<section class="category" id="secme">
+  <div class="cat-head">
+    <div class="logo-row"><span class="tag">Seçme Çalışmalar</span></div>
+    <p>Farklı markalar için hazırladığım ana görsel, ambalaj, broşür ve çeşitli iletişim tasarımlarından seçkiler.</p>
+  </div>
+  <div class="grid wide" id="grid-secme"></div>
+</section>
+
+<footer>
+  <div class="name">gülşah önal</div>
+  art director portfolyo
+</footer>
+
+<div class="lightbox" id="lightbox">
+  <div class="close" id="lbClose">✕</div>
+  <div class="nav-btn prev" id="lbPrev">‹</div>
+  <img id="lbImg" src="" alt="">
+  <div class="nav-btn next" id="lbNext">›</div>
+  <div class="counter" id="lbCounter"></div>
+</div>
+
+<script>
+const zoomIconSvg = `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#141414" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/><path d="M11 8v6M8 11h6"/></svg>`;
+
+function mk(prefix, n, alt){
+  const arr = [];
+  for(let i=1;i<=n;i++){
+    const idx = String(i).padStart(2,'0');
+    arr.push({thumb:`assets/thumb/${prefix}_${idx}.jpg`, full:`assets/full/${prefix}_${idx}.jpg`, alt:`${alt} ${i}`});
+  }
+  return arr;
+}
+
+const groups = {
+  nivea: mk('nivea', 10, 'NIVEA çalışması'),
+  philips: mk('philips', 10, 'Philips / Avent çalışması'),
+  saf: mk('saf', 10, 'Marka çalışması'),
+  secme: [
+    {thumb:'assets/thumb/cinimins.jpg', full:'assets/full/cinimins.jpg', alt:'Cini Minis kampanyası'},
+    {thumb:'assets/thumb/kia.jpg', full:'assets/full/kia.jpg', alt:'Kia Pleos Fleet'},
+    {thumb:'assets/thumb/baileys.jpg', full:'assets/full/baileys.jpg', alt:'Baileys ambalaj tasarımları'},
+    {thumb:'assets/thumb/nestle_adm_01.jpg', full:'assets/full/nestle_adm_01.jpg', alt:'Nestlé kampanya afişi'},
+    {thumb:'assets/thumb/nestle_adm_02.jpg', full:'assets/full/nestle_adm_02.jpg', alt:'ADM güvenlik afişi'},
+    {thumb:'assets/thumb/genp_teal.jpg', full:'assets/full/genp_teal.jpg', alt:'genP ambalaj tasarımı - yeşil'},
+    {thumb:'assets/thumb/genp_orange.jpg', full:'assets/full/genp_orange.jpg', alt:'genP ambalaj tasarımı - turuncu'},
+  ]
+};
+
+const allItems = [...groups.nivea, ...groups.philips, ...groups.saf, ...groups.secme];
+
+function render(gridId, items, offset){
+  const grid = document.getElementById(gridId);
+  items.forEach((item, i) => {
+    const tile = document.createElement('div');
+    tile.className = 'tile';
+    tile.innerHTML = `<img src="${item.thumb}" alt="${item.alt}" loading="lazy"><div class="zoom-icon">${zoomIconSvg}</div>`;
+    tile.addEventListener('click', () => openLightbox(offset + i));
+    grid.appendChild(tile);
+  });
+}
+
+render('grid-nivea', groups.nivea, 0);
+render('grid-philips', groups.philips, groups.nivea.length);
+render('grid-saf', groups.saf, groups.nivea.length + groups.philips.length);
+render('grid-secme', groups.secme, groups.nivea.length + groups.philips.length + groups.saf.length);
+
+const lightbox = document.getElementById('lightbox');
+const lbImg = document.getElementById('lbImg');
+const lbCounter = document.getElementById('lbCounter');
+let currentIndex = 0;
+
+function openLightbox(index){
+  currentIndex = index;
+  updateLightbox();
+  lightbox.classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+function updateLightbox(){
+  const item = allItems[currentIndex];
+  lbImg.src = item.full;
+  lbImg.alt = item.alt;
+  lbCounter.textContent = `${currentIndex + 1} / ${allItems.length}`;
+}
+function closeLightbox(){
+  lightbox.classList.remove('open');
+  document.body.style.overflow = '';
+}
+function nextImage(){ currentIndex = (currentIndex + 1) % allItems.length; updateLightbox(); }
+function prevImage(){ currentIndex = (currentIndex - 1 + allItems.length) % allItems.length; updateLightbox(); }
+
+document.getElementById('lbClose').addEventListener('click', closeLightbox);
+document.getElementById('lbNext').addEventListener('click', nextImage);
+document.getElementById('lbPrev').addEventListener('click', prevImage);
+lightbox.addEventListener('click', (e) => { if(e.target === lightbox) closeLightbox(); });
+document.addEventListener('keydown', (e) => {
+  if(!lightbox.classList.contains('open')) return;
+  if(e.key === 'Escape') closeLightbox();
+  if(e.key === 'ArrowRight') nextImage();
+  if(e.key === 'ArrowLeft') prevImage();
+});
+</script>
+
+</body>
+</html>
